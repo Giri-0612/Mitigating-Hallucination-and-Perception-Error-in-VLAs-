@@ -1,0 +1,25 @@
+# Model weights excluded due to file size
+*.safetensors
+*.pt
+*.bin
+*.onnx
+
+# Zip archives
+*.zip
+
+# Draft and converted files
+*.html
+convert_to_*.py
+export_criteria_report_pdf.py
+benchmark_comparison_template.md
+dissertation_proposal.txt
+Dissertation_Report_Final.md
+sample.pdf
+final_report.pdf
+
+# Dissertation LaTeX (submitted via Overleaf)
+hwu_cs_dissertation_2025/
+images/
+hwu_cs_dissertation_2025.zip
+H00492691_F21MP.zip
+Final.zip

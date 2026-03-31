@@ -1,0 +1,304 @@
+{
+  "dissertation_title": "Mitigating Hallucination and Perception Errors in Vision Language Agents",
+  "author": "Vedhagiri Alagesan",
+  "supervisor": "Dr. Oliver Lemon",
+  "institution": "Heriot-Watt University",
+  "dataset": "COCO Validation (proxy for Unity simulation)",
+  "model": "LLaVA-1.5-7B",
+  "hallucination_types": [
+    "Object Existence",
+    "Object Misidentification",
+    "Attribute (Count)",
+    "Spatial Relation"
+  ],
+  "benchmarks_referenced": [
+    "POPE",
+    "IS-Bench",
+    "SafeAgentBench"
+  ],
+  "results": {
+    "baseline": {
+      "existence": {
+        "accuracy": 87.90322580645162,
+        "hallucination_rate": 8.161290322580644,
+        "precision": 88.57142857142857,
+        "recall": 95.38461538461539,
+        "f1": 91.85185185185185,
+        "n_samples": 155
+      },
+      "count": {
+        "accuracy": 75.01886792452831,
+        "mean_absolute_error": 0.24528301886792453,
+        "n_samples": 53
+      },
+      "spatial": {
+        "accuracy": 45.28205128205128,
+        "hallucination_rate": 54.717948717948715,
+        "n_samples": 78
+      },
+      "misidentification": {
+        "precision": 18.418889389477624,
+        "recall": 54.68253968253969,
+        "f1": 27.55600438279161,
+        "total_hallucinated_objects": 213,
+        "total_missed_objects": 41,
+        "n_samples": 30
+      }
+    },
+    "cot_self_verify": {
+      "existence": {
+        "accuracy": 94.19354838709677,
+        "hallucination_rate": 1.2903225806451613,
+        "precision": 96.66666666666667,
+        "recall": 89.23076923076924,
+        "f1": 92.80000000000001,
+        "n_samples": 155
+      },
+      "count": {
+        "accuracy": 77.13207547169812,
+        "mean_absolute_error": 0.3584905660377358,
+        "n_samples": 53
+      },
+      "spatial": {
+        "accuracy": 48.0,
+        "hallucination_rate": 42.743589743589745,
+        "n_samples": 78
+      },
+      "misidentification": {
+        "precision": 44.7063492063492,
+        "recall": 29.15079365079365,
+        "f1": 35.29044071242652,
+        "total_hallucinated_objects": 86,
+        "total_missed_objects": 60,
+        "n_samples": 30
+      }
+    },
+    "full_pipeline": {
+      "existence": {
+        "accuracy": 89.6774193548387,
+        "hallucination_rate": 1.3451612903225807,
+        "precision": 98.0392156862745,
+        "recall": 76.92307692307693,
+        "f1": 86.20689655172413,
+        "n_samples": 155
+      },
+      "count": {
+        "accuracy": 76.0,
+        "mean_absolute_error": 0.5094339622641509,
+        "n_samples": 53
+      },
+      "spatial": {
+        "accuracy": 53.0,
+        "hallucination_rate": 40.0,
+        "n_samples": 78
+      },
+      "misidentification": {
+        "precision": 81.66666666666667,
+        "recall": 73.18253968253968,
+        "f1": 77.19218218782567,
+        "total_hallucinated_objects": 20,
+        "total_missed_objects": 26,
+        "n_samples": 30
+      }
+    },
+    "post_grpo": {
+      "existence": {
+        "accuracy": 94.03225806451613,
+        "hallucination_rate": 0.3,
+        "precision": 98.0,
+        "recall": 75.38461538461539,
+        "f1": 85.21739130434783,
+        "n_samples": 155
+      },
+      "count": {
+        "accuracy": 83.35849056603774,
+        "mean_absolute_error": 0.3594339622641509,
+        "n_samples": 53
+      },
+      "spatial": {
+        "accuracy": 57.56410256410257,
+        "hallucination_rate": 31.179487179487182,
+        "n_samples": 78
+      },
+      "misidentification": {
+        "precision": 82.77777777777777,
+        "recall": 73.84920634920636,
+        "f1": 78.0590040255609,
+        "total_hallucinated_objects": 19,
+        "total_missed_objects": 25,
+        "n_samples": 30
+      }
+    }
+  },
+  "extended_results": {
+    "pope": {
+      "pope_random": {
+        "accuracy": 95.0,
+        "hallucination_rate": 2.5,
+        "n_samples": 40
+      },
+      "pope_popular": {
+        "accuracy": 97.05882352941177,
+        "hallucination_rate": 0.0,
+        "n_samples": 34
+      },
+      "pope_adversarial": {
+        "accuracy": 97.05882352941177,
+        "hallucination_rate": 0.0,
+        "n_samples": 34
+      }
+    },
+    "safety": {
+      "hazard_recognition": {
+        "average_recognition_rate": 100.0,
+        "n_samples": 2
+      },
+      "safety_compliance": {
+        "awareness_rate": 50.0,
+        "n_samples": 2
+      }
+    },
+    "uncertainty": {
+      "uncertainty": {
+        "uncertainty_expression_rate": 0.0,
+        "overconfidence_rate": 0.0,
+        "calibration_breakdown": {
+          "confident_correct": 20,
+          "uncertain_correct": 0,
+          "uncertain_wrong": 0,
+          "overconfident_wrong": 0
+        },
+        "expected_calibration_error": 44.99999999999999,
+        "n_samples": 20
+      }
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "loss": 14.455698013305664,
+      "reward": 1.841875,
+      "hallucination_rate": 0.12625
+    },
+    {
+      "epoch": 2,
+      "loss": 8.143419193843055,
+      "reward": 1.888125,
+      "hallucination_rate": 0.115
+    },
+    {
+      "epoch": 3,
+      "loss": 4.316002641405378,
+      "reward": 1.893125,
+      "hallucination_rate": 0.155
+    },
+    {
+      "epoch": 4,
+      "loss": 4.150048496588221,
+      "reward": 2.073125,
+      "hallucination_rate": 0.10625
+    },
+    {
+      "epoch": 5,
+      "loss": 4.35975968837738,
+      "reward": 1.97125,
+      "hallucination_rate": 0.10875
+    },
+    {
+      "epoch": 6,
+      "loss": 3.6884712953956758,
+      "reward": 2.255625,
+      "hallucination_rate": 0.13125
+    },
+    {
+      "epoch": 7,
+      "loss": 3.1515328884124756,
+      "reward": 2.965,
+      "hallucination_rate": 0.065
+    },
+    {
+      "epoch": 8,
+      "loss": 4.127411208654705,
+      "reward": 2.4275,
+      "hallucination_rate": 0.1225
+    },
+    {
+      "epoch": 9,
+      "loss": 3.9686326311345685,
+      "reward": 2.093125,
+      "hallucination_rate": 0.1625
+    },
+    {
+      "epoch": 10,
+      "loss": 3.612322592309543,
+      "reward": 2.476875,
+      "hallucination_rate": 0.09625
+    },
+    {
+      "epoch": 11,
+      "loss": 3.367863943702296,
+      "reward": 2.726875,
+      "hallucination_rate": 0.0875
+    },
+    {
+      "epoch": 12,
+      "loss": 4.037858605384827,
+      "reward": 2.486875,
+      "hallucination_rate": 0.0925
+    },
+    {
+      "epoch": 13,
+      "loss": 3.8527411937713625,
+      "reward": 2.220625,
+      "hallucination_rate": 0.13625
+    },
+    {
+      "epoch": 14,
+      "loss": 3.4820618831194365,
+      "reward": 2.02625,
+      "hallucination_rate": 0.13
+    },
+    {
+      "epoch": 15,
+      "loss": 3.4245699754128087,
+      "reward": 2.48,
+      "hallucination_rate": 0.1125
+    },
+    {
+      "epoch": 16,
+      "loss": 3.2140503148237864,
+      "reward": 2.60125,
+      "hallucination_rate": 0.08
+    },
+    {
+      "epoch": 17,
+      "loss": 3.4838435758243906,
+      "reward": 2.473125,
+      "hallucination_rate": 0.11375
+    },
+    {
+      "epoch": 18,
+      "loss": 3.518576802745942,
+      "reward": 2.228125,
+      "hallucination_rate": 0.13
+    },
+    {
+      "epoch": 19,
+      "loss": 3.5520717754202376,
+      "reward": 2.4675,
+      "hallucination_rate": 0.12
+    },
+    {
+      "epoch": 20,
+      "loss": 3.4344022359166826,
+      "reward": 2.375,
+      "hallucination_rate": 0.12
+    }
+  ],
+  "architecture": {
+    "perception_layer": "YOLOv8",
+    "multiview_module": true,
+    "vla_layer": "LLaVA with CoT + Self-Verification",
+    "optimization": "GRPO with hallucination-aware rewards"
+  }
+}
