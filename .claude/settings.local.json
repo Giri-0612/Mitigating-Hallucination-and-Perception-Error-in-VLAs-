@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(python -c \":*)",
-      "Bash(grep -n \"\\\\[[0-9]\\\\{1,2\\\\}\\\\]\" \"c:/Users/HP/Desktop/MC/Dissertation_Report_Final.md\")",
-      "Bash(python3.13 unified_model.py --demo)"
-    ]
-  }
-}
