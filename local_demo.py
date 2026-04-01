@@ -27,7 +27,7 @@ def load_models(lora_path: str = None):
     print("Loading models...")
     
     # Import required modules
-    from transformers import AutoProcessor, LlavaForConditionalGeneration, BitsAndBytesConfig
+    from transformers import AutoProcessor, LlavaForConditionalGeneration
     from ultralytics import YOLO
     
     # Load YOLOv8 for perception
@@ -38,16 +38,13 @@ def load_models(lora_path: str = None):
     print("  Loading LLaVA-1.5-7B...")
     model_id = "llava-hf/llava-1.5-7b-hf"
     
-    bnb_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.float16
-    )
-    
     processor = AutoProcessor.from_pretrained(model_id)
+
+    # BitsAndBytes 4-bit quantization is not supported on Windows.
+    # Falling back to float16 with device_map="auto".
+    # Requires ~14GB VRAM; use torch_dtype=torch.float32 if on CPU only.
     model = LlavaForConditionalGeneration.from_pretrained(
         model_id,
-        quantization_config=bnb_config,
         device_map="auto",
         torch_dtype=torch.float16
     )
@@ -56,8 +53,35 @@ def load_models(lora_path: str = None):
     if lora_path and os.path.exists(lora_path):
         print(f"  Loading LoRA adapters from {lora_path}...")
         from peft import PeftModel
-        model = PeftModel.from_pretrained(model, lora_path)
-        print("  ✅ GRPO-trained LoRA loaded!")
+        try:
+            model = PeftModel.from_pretrained(model, lora_path)
+            print("  ✅ GRPO-trained LoRA loaded!")
+        except KeyError as e:
+            # Key mismatch: adapter was saved with 'language_model.layers.X' but
+            # current transformers wraps it as 'language_model.model.layers.X'.
+            # Fix: remap keys and write a temp adapter dir for PeftModel to load.
+            print(f"  ⚠️  LoRA key mismatch ({e}), attempting key remapping...")
+            import safetensors.torch, shutil, tempfile
+
+            wfile = os.path.join(lora_path, "adapter_model.safetensors")
+            if not os.path.exists(wfile):
+                print("  ❌ adapter_model.safetensors not found, skipping LoRA.")
+            else:
+                state_dict = safetensors.torch.load_file(wfile)
+                remapped = {
+                    k.replace("language_model.layers.", "language_model.model.layers."): v
+                    for k, v in state_dict.items()
+                }
+                tmpdir = tempfile.mkdtemp()
+                try:
+                    shutil.copy(os.path.join(lora_path, "adapter_config.json"), tmpdir)
+                    safetensors.torch.save_file(
+                        remapped, os.path.join(tmpdir, "adapter_model.safetensors")
+                    )
+                    model = PeftModel.from_pretrained(model, tmpdir)
+                    print("  ✅ GRPO-trained LoRA loaded with remapped keys!")
+                finally:
+                    shutil.rmtree(tmpdir)
     
     print("✅ Models loaded!")
     return model, processor, yolo
